@@ -1,0 +1,501 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Local Arabic font: Alyamama (weights 400–900) */
+@font-face {
+  font-family: "Alyamama";
+  src: url("/fonts/Alyamama-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alyamama";
+  src: url("/fonts/Alyamama-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alyamama";
+  src: url("/fonts/Alyamama-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alyamama";
+  src: url("/fonts/Alyamama-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alyamama";
+  src: url("/fonts/Alyamama-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alyamama";
+  src: url("/fonts/Alyamama-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #070709;
+    --bg-surface: #0f0e11;
+    --bg-elevated: #17161a;
+    --border-hairline: rgba(241, 233, 216, 0.11);
+    --border-strong: rgba(241, 233, 216, 0.24);
+    --text-primary: #f1e9d8;
+    --text-secondary: #cfc5b3;
+    --text-muted: #8f877b;
+    --accent-cinema: #dc1e26;
+    --accent-cinema-hover: #ef2a33;
+    --accent-cinema-deep: #8b1217;
+    --accent-cream: #f1e9d8;
+    --font-display: "Anton", "Impact", system-ui, sans-serif;
+    --font-signature: "Caveat", cursive;
+    --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-ar-display: "Alexandria", "Alyamama", system-ui, sans-serif;
+    --font-ar-body: "Alexandria", "Alyamama", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-ar-body);
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-ar-body);
+    line-height: 1.7;
+  }
+
+  html[lang="ar"] .font-display {
+    font-family: var(--font-ar-display);
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.28;
+  }
+
+  html[dir="rtl"] *:not([dir="ltr"]):not([dir="ltr"] *) {
+    letter-spacing: 0 !important;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(220, 30, 38, 0.4);
+    color: #f1e9d8;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cinema);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-signature {
+  font-family: var(--font-signature);
+}
+
+.font-ar-display,
+.font-ar-ruqaa {
+  font-family: var(--font-ar-display);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.font-ar-body {
+  font-family: var(--font-ar-body);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-cream-warm {
+  color: #f1e9d8;
+}
+
+/* Subtle editorial paper grain overlay — zero electronics/tech feel */
+.editorial-grain {
+  background-image:
+    radial-gradient(rgba(241, 233, 216, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(220, 30, 38, 0.025) 1px, transparent 0);
+  background-size: 28px 28px, 46px 46px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Subtle warm-cream duotone collage frame effect */
+.collage-print {
+  filter: grayscale(0.85) contrast(1.18) brightness(0.76) sepia(0.18);
+}
+
+/* Hero real cutout portrait treatment — artistic contrast + soft feathered shoulders/bottom */
+.hero-portrait-editorial {
+  filter: contrast(1.08) brightness(0.97) saturate(0.96)
+    drop-shadow(10px 8px 28px rgba(7, 7, 9, 0.8));
+  -webkit-mask-image:
+    linear-gradient(180deg, #000 0%, #000 72%, transparent 98%),
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, #000 0%, #000 72%, transparent 98%),
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Hand-cut subtle poster skew button accent */
+.editorial-btn-cut {
+  clip-path: polygon(1.5% 0%, 100% 2%, 98.5% 98%, 0% 100%);
+}
+
+html[dir="rtl"] .editorial-btn-cut {
+  clip-path: polygon(0% 2%, 98.5% 0%, 100% 100%, 1.5% 98%);
+}
+
+/* Subtle horizontal angled cinema card mask on strip view */
+@media (min-width: 768px) {
+  .cinema-slant-card {
+    clip-path: polygon(4% 0%, 100% 0%, 96% 100%, 0% 100%);
+  }
+  html[dir="rtl"] .cinema-slant-card {
+    clip-path: polygon(0% 0%, 96% 0%, 100% 100%, 4% 100%);
+  }
+}
+
+/* Marquee animation for subtle exhibition index divider */
+@keyframes filmstrip-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-filmstrip {
+  animation: filmstrip-marquee 48s linear infinite;
+}
+
+.animate-filmstrip:hover {
+  animation-play-state: paused;
+}
+
+/* Loading screen shutter bar */
+@keyframes shutter-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-shutter-progress {
+  transform-origin: left;
+  animation: shutter-progress 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html[dir="rtl"] .animate-shutter-progress {
+  transform-origin: right;
+}
+
+/* Hide native scrollbar on carousel track */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2725;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #dc1e26;
+}
+
+/* ============================================================================
+   CARTOON CINEMATIC GRAPHIC-NOVEL UNIVERSE PRIMITIVES
+   Cohesive red-noir ink borders, halftone dot grain, hard offset shadows,
+   and lightweight GPU-only animations matching Samir's illustrated cover.
+   ============================================================================ */
+
+.comic-halftone {
+  background-image: radial-gradient(rgba(220, 30, 38, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(241, 233, 216, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px, 24px 24px;
+  background-position: 0 0, 8px 8px;
+}
+
+.comic-halftone-cream {
+  background-image: radial-gradient(rgba(7, 7, 9, 0.12) 1.25px, transparent 1.25px);
+  background-size: 12px 12px;
+}
+
+.comic-panel {
+  border: 2px solid rgba(241, 233, 216, 0.24);
+  box-shadow: 6px 6px 0 rgba(220, 30, 38, 0.85);
+}
+
+html[dir="rtl"] .comic-panel {
+  box-shadow: -6px 6px 0 rgba(220, 30, 38, 0.85);
+}
+
+.comic-panel-dark {
+  border: 2px solid rgba(241, 233, 216, 0.22);
+  box-shadow: 7px 7px 0 #000000;
+}
+
+html[dir="rtl"] .comic-panel-dark {
+  box-shadow: -7px 7px 0 #000000;
+}
+
+.comic-panel-cream {
+  background-color: #f1e9d8;
+  color: #0b0a0d;
+  border: 2px solid #0b0a0d;
+  box-shadow: 7px 7px 0 #dc1e26;
+}
+
+html[dir="rtl"] .comic-panel-cream {
+  box-shadow: -7px 7px 0 #dc1e26;
+}
+
+.comic-btn {
+  box-shadow: 4px 4px 0 #000000;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+html[dir="rtl"] .comic-btn {
+  box-shadow: -4px 4px 0 #000000;
+}
+
+.comic-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000000;
+}
+
+html[dir="rtl"] .comic-btn:hover {
+  transform: translate(2px, -2px);
+  box-shadow: -6px 6px 0 #000000;
+}
+
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.comic-card {
+  border: 2px solid rgba(241, 233, 216, 0.24);
+  box-shadow: 5px 5px 0 #000000;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+html[dir="rtl"] .comic-card {
+  box-shadow: -5px 5px 0 #000000;
+}
+
+.comic-card:hover {
+  border-color: #dc1e26;
+  transform: translate(-3px, -4px);
+  box-shadow: 8px 8px 0 #dc1e26;
+}
+
+html[dir="rtl"] .comic-card:hover {
+  transform: translate(3px, -4px);
+  box-shadow: -8px 8px 0 #dc1e26;
+}
+
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 12px,
+    rgba(241, 233, 216, 0.22) 12px 24px,
+    transparent 24px 36px
+  );
+}
+
+/* Crimson diagonal slash divider between chapters */
+.comic-slash-divider {
+  clip-path: polygon(0 28%, 100% 0%, 100% 72%, 0 100%);
+}
+
+/* Lightweight animated keyframes for living service scenes & game discoveries */
+@keyframes timeline-playhead {
+  0% {
+    left: 6%;
+  }
+  100% {
+    left: 92%;
+  }
+}
+
+.animate-playhead {
+  animation: timeline-playhead 4.2s linear infinite;
+}
+
+@keyframes comic-pop {
+  0% {
+    transform: scale(0.55) rotate(-8deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.14) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-comic-pop {
+  animation: comic-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+@keyframes target-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 30, 38, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(220, 30, 38, 0);
+  }
+}
+
+.animate-target-pulse {
+  animation: target-pulse 2.2s ease-out infinite;
+}
+
+@keyframes cinema-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-cinema-reveal {
+  animation: cinema-reveal 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinema-line-draw {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  100% {
+    width: 4.5rem;
+    opacity: 1;
+  }
+}
+
+.animate-cinema-line {
+  width: 0;
+  opacity: 0;
+  animation: cinema-line-draw 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinema-slow-glow {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-cinema-glow {
+  animation: cinema-slow-glow 6s ease-in-out infinite;
+}
+
+/* Simplified visual mode for weaker devices */
+.lite-mode *,
+.lite-mode *::before,
+.lite-mode *::after {
+  animation: none !important;
+  transition-duration: 0.05s !important;
+}
+
+.lite-mode .comic-halftone,
+.lite-mode .comic-halftone-cream {
+  background-image: none;
+}
+
+.lite-mode .comic-card:hover {
+  transform: none;
+}
+
